@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> مشروع ورشة الخياطة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --accent-color: #d4af37;
+        --bg-color: #f4f7f6;
+        --text-color: #333;
+        --card-bg: #ffffff;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .logo {
+        max-width: 250px; /* Bigger logo */
+        height: auto;
+        margin-bottom: 20px;
+      }
+      h1 { color: var(--primary-color); }
+      .vision {
+        max-width: 800px;
+        margin: 0 auto 30px auto;
+        line-height: 1.6;
+        font-size: 1.2em;
+        color: #555;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+      .feature-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+      .feature-icon {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+        display: block;
+      }
+      .feature-card h3 {
+        color: #b81d4b;
+        font-size: 1.1em;
+        margin-bottom: 10px;
+      }
+      .feature-card p {
+        font-size: 0.9em;
+        color: #666;
+        margin: 0;
+      }
+
+      .search-container {
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      #searchInput {
+        width: 100%;
+        max-width: 500px;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 25px;
+        font-size: 16px;
+      }
+
+      .category-section {
+        margin-bottom: 40px;
+      }
+
+      .category-title {
+        display: flex;
+        align-items: center;
+        color: #2c3e50;
+        font-size: 1.8em;
+        margin: 50px 0 30px 0;
+        gap: 20px;
+      }
+      .category-title span {
+        border-right: 10px solid #b81d4b; /* Thick dark pink bar */
+        padding-right: 20px;
+        line-height: 1.2;
+        font-weight: bold;
+      }
+      .category-title::after {
+        content: "";
+        flex: 1;
+        height: 1.2em; /* Matches the text line-height/border height */
+        background-color: #b81d4b;
+        border-radius: 4px 0 0 4px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+      }
+
+      .card:hover { transform: translateY(-5px); }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #eee;
+        margin-bottom: 10px;
+      }
+
+      .card h3 { margin: 10px 0; font-size: 1.1em; color: var(--primary-color); }
+      .card p { margin: 5px 0; font-size: 0.9em; }
+      .price { color: #2e7d32; font-weight: bold; }
+
+      .total-box {
+        margin-top: 50px;
+        background: #b81d4b; /* Matches the title bars */
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.5em;
+        font-weight: bold;
+        border-radius: 15px;
+      }
+
+      .carousel-container {
+        width: 100%;
+        overflow-x: auto;
+        margin: 40px 0;
+        padding: 10px 0;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        cursor: grab;
+      }
+      .carousel-container:active {
+        cursor: grabbing;
+      }
+      .carousel-container::-webkit-scrollbar {
+        display: none;
+      }
+      .carousel {
+        display: flex;
+        gap: 15px;
+        width: max-content;
+        padding: 0 20px;
+      }
+      .carousel-item {
+        flex: 0 0 250px; /* Slightly smaller */
+        user-select: none;
+      }
+      .carousel-item img {
+        width: 250px;
+        height: 500px; /* 10% smaller than before, still 1:2 ratio */
+        object-fit: cover;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+        pointer-events: none;
+        display: block;
+      }
+    </style>
+  </head>
+  <body dir="ltr">
+    <div class="container" dir="rtl">
+      <header class="hero">
+        <img src="./images/logo.webp" alt="Logo" class="logo" />
+        <h1>مشروع ورشة خياطة </h1>
+        <p class="vision">
+          رؤيتنا هي إنشاء ورشة خياطة عصرية تجمع بين دقة الصناعة اليدوية وكفاءة التكنولوجيا الحديثة، لتوفير منتجات عالية الجودة وتلبية تطلعات عملائنا بأفضل المعايير.
+        </p>
+        
+        <div class="features">
+          <div class="feature-card">
+            <span class="feature-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16"/><path d="M18 22V15a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v7"/><path d="M12 2v10"/><path d="m9 5 3-3 3 3"/></svg>
+            </span>
+            <h3>تصنيع حسب الطلب</h3>
+            <p>تنوع في الإنتاج والقدرة  على تنفيذ طلبات الزبون الخاصة بدقة.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.5 3.5L12 9"/><path d="M18 4.5h-5a4 4 0 0 0-4 4V14"/><path d="m12 22-3.5-3.5L12 15"/><path d="M6 19.5h5a4 4 0 0 0 4-4V10"/></svg>
+            </span>
+            <h3>تسويق رقمي وطني</h3>
+            <p>ندمج مهارات الخياطة مع استراتيجية تسويق رقمي تفتح لنا أبواب السوق الوطنية.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </span>
+            <h3>متجر إلكتروني</h3>
+            <p>تسوق ممتع وسهل عبر منصتنا الإلكترونية بضغطة زر واحدة.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+            <h3>توصيل لـ 58 ولاية</h3>
+            <p>شراكة مع Yalidine لضمان وصول طلب الزبون بسرعة لكل ولايات الوطن.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="carousel-container" id="carouselContainer">
+        <div class="carousel" id="carousel">
+          <!-- Set 1 -->
+          <div class="carousel-item"><img src="./images/a.webp" alt="Clothing 1"></div>
+          <div class="carousel-item"><img src="./images/b.webp" alt="Clothing 2"></div>
+          <div class="carousel-item"><img src="./images/c.webp" alt="Clothing 3"></div>
+          <div class="carousel-item"><img src="./images/d.webp" alt="Clothing 4"></div>
+          <div class="carousel-item"><img src="./images/e.webp" alt="Clothing 5"></div>
+          <div class="carousel-item"><img src="./images/f.webp" alt="Clothing 6"></div>
+          <div class="carousel-item"><img src="./images/g.webp" alt="Clothing 7"></div>
+          <div class="carousel-item"><img src="./images/h.webp" alt="Clothing 8"></div>
+          <div class="carousel-item"><img src="./images/i.webp" alt="Clothing 9"></div>
+          <div class="carousel-item"><img src="./images/j.webp" alt="Clothing 10"></div>
+          <div class="carousel-item"><img src="./images/k.webp" alt="Clothing 11"></div>
+          <!-- Set 2 for seamless loop -->
+          <div class="carousel-item"><img src="./images/a.webp" alt="Clothing 1"></div>
+          <div class="carousel-item"><img src="./images/b.webp" alt="Clothing 2"></div>
+          <div class="carousel-item"><img src="./images/c.webp" alt="Clothing 3"></div>
+          <div class="carousel-item"><img src="./images/d.webp" alt="Clothing 4"></div>
+          <div class="carousel-item"><img src="./images/e.webp" alt="Clothing 5"></div>
+          <div class="carousel-item"><img src="./images/f.webp" alt="Clothing 6"></div>
+          <div class="carousel-item"><img src="./images/g.webp" alt="Clothing 7"></div>
+          <div class="carousel-item"><img src="./images/h.webp" alt="Clothing 8"></div>
+          <div class="carousel-item"><img src="./images/i.webp" alt="Clothing 9"></div>
+          <div class="carousel-item"><img src="./images/j.webp" alt="Clothing 10"></div>
+          <div class="carousel-item"><img src="./images/k.webp" alt="Clothing 11"></div>
+        </div>
+      </section>
+
+      <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 30px;">قائمة التجهيزات</h2>
+
+      <div id="content"></div>
+
+      <div class="total-box" id="grandTotal"></div>
+    </div>
+
+    <script>
+      const data = [
+        { id: 1, name: "آلة خياطة صناعية Jack F5 / A2", category: "آلات", qty: "02", dzd: "140,000" },
+        { id: 2, name: "ماشينة ريكوفروز (Jack W4)", category: "آلات", qty: "01", dzd: "120,000" },
+        { id: 3, name: 'مقص كهربائي عمودي 8"', category: "آلات", qty: "01", dzd: "40,000" },
+        { id: 4, name: "مكواة بخارية Silter", category: "آلات", qty: "01", dzd: "45,000" },
+        { id: 13, name: "مكبس حراري (Presse 8 en 1)", category: "آلات", qty: "01", dzd: "60,000" },
+        { id: 14, name: "طابعة إبسون L3210 (Sublimation)", category: "آلات", qty: "01", dzd: "55,000" },
+        { id: 7, name: 'قماش نوع "برادة"', category: "خامات", qty: "05", dzd: "70,000" },
+        { id: 8, name: 'قماش نوع "فيبرا"', category: "خامات", qty: "03", dzd: "40,000" },
+        { id: 6, name: "مانيكان مقاس S و M ", category: "تجهيزات", qty: "02", dzd: "15,000" },
+        { id: 5, name: "طاولة تفصيل كبيرة", category: "تجهيزات", qty: "01", dzd: "50,000" },
+        { id: 9, name: "لوازم خيوط متنوعة", category: "خامات", qty: "مجموعة", dzd: "25,000" },
+        { id: 10, name: "مستلزمات التعبئة", category: "تجهيزات", qty: "مجموعة", dzd: "25,000" },
+        { id: 11, name: "أثاث الورشة", category: "تجهيزات", qty: "مجموعة", dzd: "70,000" },
+        { id: 12, name: "طابعة فواتير حرارية", category: "تجهيزات", qty: "01", dzd: "25,000" }
+      ];
+
+      function render() {
+        const content = document.getElementById("content");
+        content.innerHTML = "";
+        
+        const categories = ["آلات", "تجهيزات", "خامات"];
+        let total = 0;
+
+        categories.forEach(cat => {
+          const filtered = data.filter(i => i.category === cat);
+          if (filtered.length === 0) return;
+
+          const section = document.createElement("div");
+          section.className = "category-section";
+          section.innerHTML = `<h2 class="category-title"><span>${cat}</span></h2><div class="grid"></div>`;
+          
+          filtered.forEach(item => {
+            total += parseInt(item.dzd.replace(/,/g, ''));
+            section.querySelector(".grid").innerHTML += `
+              <div class="card">
+                <img src="images/${item.id}.webp" alt="${item.name}" onerror="this.src='https://via.placeholder.com/280x180?text=صورة'">
+                <h3>${item.name}</h3>
+                <p>الكمية: ${item.qty}</p>
+                <p class="price">السعر: ${item.dzd} دج</p>
+              </div>`;
+          });
+          content.appendChild(section);
+        });
+
+        document.getElementById("grandTotal").innerText = `المجموع: ${total.toLocaleString()} دج`;
+      }
+
+      render();
+
+      // Carousel Headnews (Ticker) Logic
+      const container = document.getElementById('carouselContainer');
+      const carousel = document.getElementById('carousel');
+      let isInteracting = false;
+      let idleTimeout;
+      
+      // Speed of the ticker (pixels per frame)
+      const speed = 1; 
+
+      function step() {
+        if (!isInteracting && carousel.scrollWidth > 0) {
+          const halfWidth = (carousel.scrollWidth + 20) / 2; // +20 for the gap
+          
+          // RTL scrollLeft behavior is typically negative in modern browsers
+          // We'll move by 1 pixel and check if we need to loop
+          container.scrollLeft -= speed;
+
+          // If we've scrolled past the first set, wrap around
+          // In RTL, scrollLeft goes from 0 to -halfWidth
+          if (Math.abs(container.scrollLeft) >= halfWidth - 5) {
+            container.scrollLeft = 0;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function stopTicker() {
+        isInteracting = true;
+        clearTimeout(idleTimeout);
+      }
+
+      function startIdleTimer() {
+        clearTimeout(idleTimeout);
+        idleTimeout = setTimeout(() => {
+          isInteracting = false;
+        }, 5000);
+      }
+
+      // Interaction listeners for manual scroll/drag
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      container.addEventListener('mousedown', (e) => {
+        isDown = true;
+        stopTicker();
+        startX = e.pageX - container.offsetLeft;
+        scrollLeft = container.scrollLeft;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        if (isDown) {
+          isDown = false;
+          startIdleTimer();
+        }
+      });
+
+      container.addEventListener('mouseup', () => {
+        isDown = false;
+        startIdleTimer();
+      });
+
+      container.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - container.offsetLeft;
+        const walk = (x - startX) * 2;
+        container.scrollLeft = scrollLeft - walk;
+      });
+
+      // Touch events
+      container.addEventListener('touchstart', stopTicker);
+      container.addEventListener('touchend', startIdleTimer);
+
+      // Start the ticker once images are likely loaded or layout is ready
+      window.addEventListener('load', () => {
+        // Initial jump to start if needed (some browsers might restore scroll)
+        container.scrollLeft = 0;
+        requestAnimationFrame(step);
+      });
+      
+      // Fallback if load event already fired
+      if (document.readyState === 'complete') {
+        container.scrollLeft = 0;
+        requestAnimationFrame(step);
+      }
+    </script>
+  </body>
+</html>
